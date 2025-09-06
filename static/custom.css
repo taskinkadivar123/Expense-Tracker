@@ -1,0 +1,126 @@
+/* Global Styles */
+body, html {
+    height: 100%;
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+}
+
+.navbar {
+    margin-bottom: 20px;
+}
+
+/* Sidenav Styles */
+.sb-sidenav {
+    background-color: #343a40;
+}
+
+.sb-sidenav-menu .nav-link {
+    color: #cfd8dc;
+}
+
+.sb-sidenav-menu .nav-link:hover {
+    background-color: #495057;
+    color: #ffffff;
+}
+
+/* Dashboard Overview */
+.dashboard-overview {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.dashboard-logo {
+    width: 100%;
+    max-width: 300px; /* Adjust as necessary */
+    height: auto;
+}
+
+/* Card Styles */
+.dashboard-card {
+    background-color: #f8f9fa;
+    border: 1px solid #dee2e6;
+    border-radius: 5px;
+    padding: 20px;
+    text-align: center;
+    width: 250px; /* Adjust width as necessary */
+    margin: 10px;
+    transition: box-shadow 0.3s;
+}
+
+.dashboard-card:hover {
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.btn-add {
+    background-color: #28a745;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 10px 20px;
+    font-size: 1.2em;
+    cursor: pointer;
+}
+
+.btn-add:hover {
+    background-color: #218838;
+}
+
+/* Table Styles */
+.table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.table th, .table td {
+    padding: 12px;
+    text-align: left;
+    border: 1px solid #dee2e6;
+}
+
+.table th {
+    background-color: #343a40;
+    color: white;
+}
+
+.table tbody tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+
+/* Pagination Styles */
+.pagination {
+    margin: 20px 0;
+}
+
+.pagination .page-item .page-link {
+    color: #007bff;
+}
+
+.pagination .page-item .page-link:hover {
+    background-color: #007bff;
+    color: white;
+}
+
+/* Alert Styles */
+.alert {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px;
+    margin: 10px 0;
+    border-radius: 5px;
+}
+
+.alert .close {
+    cursor: pointer;
+}
+
+/* Footer Styles */
+.sb-sidenav-footer {
+    background-color: #343a40;
+    color: #ffffff;
+    text-align: center;
+}
+

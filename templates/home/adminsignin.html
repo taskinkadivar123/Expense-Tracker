@@ -1,0 +1,119 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Signup Page</title>
+    <style>
+        /* Poppins Font */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+        }
+        body {
+            background-image: url("{% static 'images/img01.jpg' %}");
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            color: #333;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            width: 350px;
+            text-align: center;
+        }
+        header {
+            font-size: 28px;
+            margin-bottom: 20px;
+            color: #444;
+        }
+        .input-field {
+            margin-bottom: 15px;
+            text-align: left;
+        }
+        .input-field label {
+            font-weight: 600;
+            color: #555;
+        }
+        .input {
+            height: 45px;
+            width: 100%;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 0 15px;
+            font-size: 14px;
+            color: #333;
+            transition: border 0.3s;
+            margin-top: 5px;
+        }
+        .input:focus {
+            border-color: #888;
+            outline: none;
+        }
+        .submit {
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            height: 45px;
+            outline: none;
+            width: 100%;
+            background: #5f9ea0; /* Cadet Blue */
+            color: white;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-top: 10px;
+        }
+        .submit:hover {
+            background: #4e7b7b; /* Darker shade */
+        }
+        .bottom {
+            display: flex;
+            justify-content: space-between;
+            font-size: small;
+            color: #777;
+            margin-top: 10px;
+        }
+        .left {
+            display: flex;
+        }
+        label a {
+            color: #5f9ea0;
+            text-decoration: none;
+        }
+        label a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>Sign In</header>
+        <form action="" method="post">
+            {% csrf_token %}
+            <div class="input-field">
+                <label for="username">USERNAME</label>
+                <input type="text" class="input" id="username" name="username" placeholder="Create a username" required />
+            </div>
+            <div class="input-field">
+                <label for="password1">PASSWORD</label>
+                <input type="password" class="input" id="password1" name="password1" placeholder="Create a password" required />
+            </div>
+            <button type="submit" class="submit">Sign In</button>
+            <div class="bottom">
+               
+        </form>
+    </div>
+</body>
+</html>

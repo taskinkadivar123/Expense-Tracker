@@ -1,0 +1,96 @@
+/* profile_edit.css */
+body {
+    background: -webkit-linear-gradient(left, #f6f9fc, #e9ecef); /* A lighter gradient for a softer look */
+}
+
+.emp-profile {
+    padding: 3%;
+    margin-top: 2%;
+    margin-bottom: 2%;
+    border-radius: 0.5rem;
+    background: #ffffff; /* Keeping background white for a clean look */
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1); /* Adding subtle shadow */
+}
+
+.profile-img {
+    text-align: center;
+}
+
+.profile-img img {
+    width: 40%; /* Increased size for better visibility */
+    height: auto; /* Maintain aspect ratio */
+}
+
+.file {
+    position: relative;
+    overflow: hidden;
+    margin-top: 1.5%; /* Added space above the button */
+    width: 70%;
+    border: none;
+    border-radius: 0.25rem; /* Rounded corners for the button */
+    font-size: 16px;
+    background: #007bff; /* Bootstrap primary color */
+    color: white; /* White text for better contrast */
+}
+
+.file input {
+    position: absolute;
+    opacity: 0;
+    right: 0;
+    top: 0;
+}
+
+.profile-head h5 {
+    color: #333;
+    margin-top: 10px; /* Added margin for spacing */
+}
+
+.profile-head h6 {
+    color: #6c757d; /* Changed color for profession */
+    margin-bottom: 20px; /* Added space below the profession */
+}
+
+.profile-edit-btn {
+    border: none;
+    border-radius: 1.5rem;
+    width: 70%;
+    padding: 2%;
+    font-weight: 600;
+    color: white; /* Changed text color to white */
+    background-color: #28a745; /* Changed button color to success green */
+    cursor: pointer;
+    transition: background-color 0.3s; /* Smooth transition for hover effect */
+}
+
+.profile-edit-btn:hover {
+    background-color: #218838; /* Darker green on hover */
+}
+
+.profile-tab label {
+    font-weight: 600;
+    margin-top: 10px; /* Added margin for spacing */
+}
+
+.profile-tab p {
+    font-weight: 600;
+    color: #495057; /* Slightly darker color for better visibility */
+}
+
+/* Adding more spacing for the form inputs */
+input {
+    width: 100%; /* Make input fields full-width */
+    padding: 10px; /* Added padding for better touch targets */
+    margin-top: 5px; /* Space above each input field */
+    border: 1px solid #ced4da; /* Border style similar to Bootstrap */
+    border-radius: 0.25rem; /* Consistent border radius */
+}
+
+input:focus {
+    border-color: #80bdff; /* Blue border on focus */
+    outline: none; /* Remove default outline */
+}
+
+/* Custom styles for the tab content */
+.profile-tab .tab-content {
+    margin-top: 20px; /* Added space above the tab content */
+}

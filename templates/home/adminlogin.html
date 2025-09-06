@@ -1,0 +1,180 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+    <head>
+      <link rel="stylesheet" href="{% static 'bootstrap/dist/css/bootstrap.min.css' %}">
+      <link rel="stylesheet" href="{% static 'bootstrap/dist/css/bootstrap.css' %}">
+      <link rel="stylesheet" href="{% static 'css/colors/default.css' %}" id="theme">
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+        <title></title>
+        <style>
+body
+{
+    background-image: url("{% static 'images/img01.jpg' %}");
+    background-size: cover;
+}
+h1
+{
+    align-items: center;
+    text-align: center;
+}
+.sibtn
+{
+  margin-top: 10%;
+  margin-left: 12%;
+}
+.sibtn a
+{
+  text-decoration: none;
+  color: white;
+}
+.sibtn {
+  padding: 17px 56px;
+  font-size: 19px;
+  background: transparent;
+  border: none;
+  position: relative;
+  color: #f0f0f0;
+  z-index: 1;
+}
+
+.sibtn::after,
+.sibtn::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  z-index: -99999;
+  
+}
+
+.sibtn::before {
+ 
+  width: 100%;
+  height: 100%;
+  background: #28282d;
+  background-color:blue;
+  border-radius: 10px;
+}
+
+.sibtn::after {
+  
+  width: 35px;
+  height: 35px;
+  background: #ffffff15;
+  backdrop-filter: blur(5px);
+  border-radius: 50px;
+}
+
+.sibtn:hover::before {
+ 
+  width: 110%;
+  height: 110%;
+}
+
+.sibtn:hover::after {
+  border-radius: 10px;
+  
+  width: 100%;
+  height: 100%;
+}
+
+.sibtn:active::after {
+ 
+  
+}
+.btn-shine {
+  position: absolute;
+  top: 10%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 12px 48px;
+  color: #fff;
+  background: linear-gradient(to right, #9f9f9f 0%, #fff 10%, #000 20%);
+  background-position: 0 0;
+  background-size: 200%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shine 3s infinite linear;
+  font-weight: 600;
+  font-size: 36px;
+  text-decoration: none;
+  white-space: nowrap;
+  font-family: "Poppins", sans-serif;
+}
+.container {
+            text-align: center;
+        }
+.message-box {
+            background: transparent; /* Semi-transparent white */
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+@-webkit-keyframes shine {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@-moz-keyframes shine {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@-o-keyframes shine {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes shine {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+        </style>
+    </head>
+    <body>
+      {% for message in messages %}
+      <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+          <strong>Message:</strong>{{ message }}
+          <button type="button" class="close" data-dismiss="alert" aria-label="close">
+              <span aria-hidden="true">&times;</span>
+          </button>
+      </div>
+      {% endfor %}
+
+      <h1 class="btn-shine">Welcome to Admin page</h1>
+
+      <div class="container">
+          <div class="message-box"><br><br><br><br><br><br><br><br><br>
+              {% if user.is_authenticated %}
+                  <h3>Hello, Dear <span>{{ request.session.admin_name }}</span></h3> <!-- Display the username -->
+                  <h2>You are successfully logged in.</h2>
+              </div>
+              <button type="button" class="sibtn"><a href="/dashboard1/">Dashboard Access</a></button>
+              <button type="submit" class="sibtn"><a href="/adminsignout/">SIGN-OUT</a></button>
+              {% else %}
+              <button type="submit" class="sibtn"><a href="/adminsignin">SIGN-IN</a></button>
+              {% endif %}
+          </div>
+      </div>
+  </body>
+</html>
+    

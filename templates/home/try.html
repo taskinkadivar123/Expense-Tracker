@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block head %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+{% endblock head %}
+
+{% block body %}
+<div class="login-container">
+    <div class="login-card">
+        <h2 class="login-title">Login to Expense Tracker</h2>
+        <form action='/handlelogin/' method='post'>
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="loginuname"><i class="fas fa-user"></i> Username</label>
+                <input class="form-control" id="loginuname" name="loginuname" type="text" placeholder="Enter user name" required />
+            </div>
+            <div class="form-group">
+                <label for="loginpassword1"><i class="fas fa-lock"></i> Password</label>
+                <input class="form-control" id="loginpassword1" name="loginpassword1" type="password" placeholder="Enter password" required />
+            </div>
+            <div class="form-group">
+                <div class="custom-control custom-checkbox">
+                    <input class="custom-control-input" id="rememberPasswordCheck" type="checkbox" />
+                    <label class="custom-control-label" for="rememberPasswordCheck">Remember password</label>
+                </div>
+            </div>
+            <button type="submit" class="btn btn-primary">Login</button>
+            <div class="link-container">
+                <a class="small" href="/reset_password">Forgot Password?</a>
+            </div>
+        </form>
+        <div class="register-link">
+            <p class="small">Need an account? <a href="/register">Sign up!</a></p>
+        </div>
+    </div>
+</div>
+{% endblock body %}  

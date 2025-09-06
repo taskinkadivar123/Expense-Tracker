@@ -1,0 +1,105 @@
+body, html {
+    height: 100%;
+    margin: 0;
+    font-family: 'Arial', sans-serif; /* Modern font */
+    background-color: #f4f4f4; /* Light background for the whole page */
+}
+
+.login-container {
+    display: flex;
+    justify-content: center; /* Center the card horizontally */
+    padding: 20px; /* Padding around the container */
+}
+
+.login-card {
+    background-color: #ffffff; /* Card background */
+    border-radius: 10px; /* Rounded corners */
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1); /* Soft shadow */
+    padding: 40px; /* Increased padding for more space */
+    max-width: 600px; /* Increased max-width for better form width */
+    width: 100%; /* Full width up to max-width */
+    text-align: left; /* Left align text in the card */
+}
+
+.login-title {
+    font-size: 28px; /* Increased font size for title */
+    margin-bottom: 10px; /* Spacing below title */
+    color: #333; /* Dark color for title */
+    text-align: center; /* Center title text */
+}
+
+.form-description {
+    font-size: 14px; /* Smaller font size for description */
+    color: #777; /* Lighter color for description */
+    text-align: center; /* Center description text */
+    margin-bottom: 20px; /* Space below description */
+}
+
+.form-row {
+    display: flex; /* Flex layout for form rows */
+    justify-content: space-between; /* Space between columns */
+    margin-bottom: 20px; /* Space between rows */
+}
+
+.form-group {
+    flex: 1; /* Make all form groups take equal space */
+    margin-top: 10px;
+    margin-right: 15px; /* Margin between form groups */
+    font-size: 20px;
+}
+
+.form-group:last-child {
+    margin-right: 0; /* Remove margin for the last child */
+}
+
+label {
+    display: block; /* Block display for labels */
+    margin-bottom: 8px; /* Space below labels */
+    font-weight: bold; /* Bold labels */
+    font-size: 14px; /* Font size for labels */
+    color: #555; /* Color for labels */
+}
+
+.form-control {
+    width: 100%; /* Full width input */
+    padding: 12px; /* Padding inside inputs */
+    border: 1px solid #ccc; /* Border color */
+    border-radius: 5px; /* Rounded corners for inputs */
+    font-size: 16px; /* Font size for inputs */
+    transition: border-color 0.3s; /* Smooth transition for focus */
+}
+
+.form-control:focus {
+    border-color: #007bff; /* Blue border on focus */
+    outline: none; /* Remove outline */
+}
+
+.btn {
+    background-color: #007bff; /* Bootstrap primary color */
+    color: white; /* White text */
+    padding: 12px 20px; /* Padding for button */
+    border: none; /* No border */
+    border-radius: 5px; /* Rounded corners */
+    cursor: pointer; /* Pointer cursor on hover */
+    transition: background-color 0.3s; /* Smooth transition */
+    width: 100%; /* Full width button */
+    font-size: 16px; /* Button font size */
+}
+
+.btn:hover {
+    background-color: #0056b3; /* Darker blue on hover */
+}
+
+.link-container {
+    margin-top: 20px; /* Space above link */
+    text-align: center; /* Center text */
+}
+
+.link-container a {
+    color: #007bff; /* Link color */
+    text-decoration: none; /* Remove underline */
+}
+
+.link-container a:hover {
+    text-decoration: underline; /* Underline on hover */
+}

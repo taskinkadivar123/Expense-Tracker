@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calendar with Events</title>
+    <link rel="stylesheet" href="style333.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <style>body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background-color: #f5f5f5;
+    }
+    
+    .container {
+      display: flex;
+      justify-content: space-between;
+      width: 80%;
+    }
+    
+    .left, .right {
+      width: 48%;
+    }
+    
+    .calendar {
+      background-color: white;
+      border-radius: 8px;
+      padding: 20px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+    
+    .month {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+    
+    .weekdays {
+      display: flex;
+      justify-content: space-between;
+    }
+    
+    .weekdays div {
+      width: 30px;
+      text-align: center;
+      font-weight: bold;
+    }
+    
+    .days {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+      margin-top: 10px;
+    }
+    
+    .day {
+      padding: 10px;
+      text-align: center;
+      cursor: pointer;
+    }
+    
+    .day.active {
+      background-color: #3f8e8f;
+      color: white;
+    }
+    
+    .day.event {
+      background-color: #f39c12;
+      color: white;
+    }
+    
+    .prev-date, .next-date {
+      color: #ccc;
+    }
+    
+    .today-btn, .goto-btn {
+      background-color: #3f8e8f;
+      color: white;
+      padding: 8px 20px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    
+    .today-btn:hover, .goto-btn:hover {
+      background-color: #32bfa8;
+    }
+    
+    .add-event-wrapper {
+      display: none;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background-color: white;
+      border-radius: 10px;
+      padding: 20px;
+      padding-right: 40px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+    
+    .add-event-wrapper.active {
+      display: block;
+    }
+    
+    .add-event-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    
+    .add-event-input input {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 10px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+    }
+    
+    .add-event-btn {
+      background-color: #3f8e8f;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    
+    .add-event-btn:hover {
+      background-color: #32bfa8;
+    }
+    
+    .add-event {
+      position: absolute;
+      bottom: 20px;
+      right: 20px;
+      background-color: #3f8e8f;
+      color: white;
+      padding: 15px;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+    
+    .add-event i {
+      font-size: 20px;
+    }
+    
+    .close {
+      cursor: pointer;
+      font-size: 18px;
+    }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="left">
+            <div class="calendar">
+                <div class="month">
+                    <i class="fas fa-angle-left prev"></i>
+                    <div class="date">December 2024</div>
+                    <i class="fas fa-angle-right next"></i>
+                </div>
+                <div class="weekdays">
+                    <div>Sun</div>
+                    <div>Mon</div>
+                    <div>Tue</div>
+                    <div>Wed</div>
+                    <div>Thu</div>
+                    <div>Fri</div>
+                    <div>Sat</div>
+                </div>
+                <div class="days"></div>
+                <div class="goto-today">
+                    <div class="goto">
+                        <input type="text" placeholder="mm/yyyy" class="date-input" />
+                        <button class="goto-btn">Go</button>
+                    </div>
+                    <button class="today-btn">Today</button>
+                </div>
+            </div>
+        </div>
+        <div class="right">
+            <div class="today-date">
+                <div class="event-day">Wed</div>
+                <div class="event-date">12th December 2024</div>
+            </div>
+            <div class="events"></div>
+            <div class="add-event-wrapper">
+                <div class="add-event-header">
+                    <div class="title">Add Event</div>
+                    <i class="fas fa-times close"></i>
+                </div>
+                <div class="add-event-body">
+                    <div class="add-event-input">
+                        <input type="text" placeholder="Event Name" class="event-name" />
+                    </div>
+                    <div class="add-event-input">
+                        <input type="text" placeholder="Event Time From" class="event-time-from" />
+                    </div>
+                    <div class="add-event-input">
+                        <input type="text" placeholder="Event Time To" class="event-time-to" />
+                    </div>
+                </div>
+                <div class="add-event-footer">
+                    <button class="add-event-btn">Add Event</button>
+                </div>
+            </div>
+        </div>
+        <button class="add-event">
+            <i class="fas fa-plus"></i>
+        </button>
+    </div>
+    <script>
+      const calendar = document.querySelector(".calendar"),
+  date = document.querySelector(".date"),
+  daysContainer = document.querySelector(".days"),
+  prev = document.querySelector(".prev"),
+  next = document.querySelector(".next"),
+  todayBtn = document.querySelector(".today-btn"),
+  gotoBtn = document.querySelector(".goto-btn"),
+  dateInput = document.querySelector(".date-input"),
+  eventDay = document.querySelector(".event-day"),
+  eventDate = document.querySelector(".event-date"),
+  eventsContainer = document.querySelector(".events"),
+  addEventBtn = document.querySelector(".add-event"),
+  addEventWrapper = document.querySelector(".add-event-wrapper"),
+  addEventCloseBtn = document.querySelector(".close"),
+  addEventTitle = document.querySelector(".event-name"),
+  addEventFrom = document.querySelector(".event-time-from"),
+  addEventTo = document.querySelector(".event-time-to"),
+  addEventSubmit = document.querySelector(".add-event-btn");
+
+let today = new Date();
+let activeDay;
+let month = today.getMonth();
+let year = today.getFullYear();
+
+const months = [
+  "January",
+  "February",
+  "March",
+  "April",
+  "May",
+  "June",
+  "July",
+  "August",
+  "September",
+  "October",
+  "November",
+  "December",
+];
+
+const eventsArr = [];
+
+function initCalendar() {
+  const firstDay = new Date(year, month, 1);
+  const lastDay = new Date(year, month + 1, 0);
+  const prevLastDay = new Date(year, month, 0);
+  const prevDays = prevLastDay.getDate();
+  const lastDate = lastDay.getDate();
+  const day = firstDay.getDay();
+  const nextDays = 7 - lastDay.getDay() - 1;
+
+  date.innerHTML = months[month] + " " + year;
+
+  let days = "";
+
+  // Adding the previous month's days
+  for (let x = day; x > 0; x--) {
+    days += `<div class="day prev-date">${prevDays - x + 1}</div>`;
+  }
+
+  // Adding the current month's days
+  for (let i = 1; i <= lastDate; i++) {
+    let event = false;
+    eventsArr.forEach((eventObj) => {
+      if (
+        eventObj.day === i &&
+        eventObj.month === month + 1 &&
+        eventObj.year === year
+      ) {
+        event = true;
+      }
+    });
+    if (
+      i === today.getDate() &&
+      year === today.getFullYear() &&
+      month === today.getMonth()
+    ) {
+      activeDay = i;
+      getActiveDay(i);
+      updateEvents(i);
+      if (event) {
+        days += `<div class="day today active event" data-day="${i}">${i}</div>`;
+      } else {
+        days += `<div class="day today active" data-day="${i}">${i}</div>`;
+      }
+    } else {
+      if (event) {
+        days += `<div class="day event" data-day="${i}">${i}</div>`;
+      } else {
+        days += `<div class="day" data-day="${i}">${i}</div>`;
+      }
+    }
+  }
+
+  // Adding the next month's days
+  for (let j = 1; j <= nextDays; j++) {
+    days += `<div class="day next-date">${j}</div>`;
+  }
+
+  daysContainer.innerHTML = days;
+
+  // Adding event listeners to the days
+  const dayElements = document.querySelectorAll(".day");
+  dayElements.forEach((dayElement) => {
+    dayElement.addEventListener("click", function () {
+      const selectedDay = parseInt(dayElement.textContent);
+      activeDay = selectedDay;
+      getActiveDay(selectedDay);
+      updateEvents(selectedDay);
+    });
+  });
+}
+
+function getActiveDay(day) {
+  const dayOfWeek = new Date(year, month, day).toLocaleString("en-US", { weekday: "short" });
+  eventDay.textContent = dayOfWeek;
+  eventDate.textContent = `${day}th ${months[month]} ${year}`;
+}
+
+function updateEvents(day) {
+  const todayEvents = eventsArr.filter(
+    (eventObj) =>
+      eventObj.day === day &&
+      eventObj.month === month + 1 &&
+      eventObj.year === year
+  );
+  if (todayEvents.length > 0) {
+    eventsContainer.innerHTML = todayEvents
+      .map((eventObj) => {
+        return `<div class="event">
+                  <div class="event-title">${eventObj.title}</div>
+                  <div class="event-time">${eventObj.timeFrom} - ${eventObj.timeTo}</div>
+                </div>`;
+      })
+      .join("");
+  } else {
+    eventsContainer.innerHTML = "<div>No events for this day.</div>";
+  }
+}
+
+function addEvent() {
+  const title = addEventTitle.value;
+  const timeFrom = addEventFrom.value;
+  const timeTo = addEventTo.value;
+
+  if (title && timeFrom && timeTo && activeDay) {
+    eventsArr.push({
+      day: activeDay,
+      month: month + 1,
+      year: year,
+      title: title,
+      timeFrom: timeFrom,
+      timeTo: timeTo,
+    });
+    addEventWrapper.classList.remove("active");
+    addEventTitle.value = "";
+    addEventFrom.value = "";
+    addEventTo.value = "";
+    initCalendar();
+  }
+}
+
+function openAddEvent() {
+  addEventWrapper.classList.add("active");
+}
+
+function closeAddEvent() {
+  addEventWrapper.classList.remove("active");
+}
+
+function goToToday() {
+  const today = new Date();
+  month = today.getMonth();
+  year = today.getFullYear();
+  initCalendar();
+}
+
+function goToSelectedMonth() {
+  const [inputMonth, inputYear] = dateInput.value.split("/");
+  if (inputMonth && inputYear) {
+    month = parseInt(inputMonth) - 1;
+    year = parseInt(inputYear);
+    initCalendar();
+  }
+}
+
+prev.addEventListener("click", function () {
+  if (month === 0) {
+    month = 11;
+    year--;
+  } else {
+    month--;
+  }
+  initCalendar();
+});
+
+next.addEventListener("click", function () {
+  if (month === 11) {
+    month = 0;
+    year++;
+  } else {
+    month++;
+  }
+  initCalendar();
+});
+
+todayBtn.addEventListener("click", goToToday);
+gotoBtn.addEventListener("click", goToSelectedMonth);
+addEventBtn.addEventListener("click", openAddEvent);
+addEventCloseBtn.addEventListener("click", closeAddEvent);
+addEventSubmit.addEventListener("click", addEvent);
+
+// Initialize the calendar
+initCalendar();
+
+
+
+    </script>
+</body>
+</html>

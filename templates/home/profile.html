@@ -1,0 +1,214 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link href="//maxcdn.bootstrapcdn.com/bootstrap/4.1.1/css/bootstrap.min.css" rel="stylesheet" id="bootstrap-css">
+    <script src="//cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+    <script src="//maxcdn.bootstrapcdn.com/bootstrap/4.1.1/js/bootstrap.min.js"></script>
+    <link rel="stylesheet" type="text/css" href="{% static 'profile.css' %}">
+    <link rel="stylesheet" type="text/css" href="{% static 'profile_edit.css' %}"> <!-- Link to the new CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"> <!-- Font Awesome for icons -->
+    <title>User Profile</title>
+    <style>
+        /* Inline styles for demo purposes; ideally, move these to profile_edit.css */
+        body {
+            background: #f4f7fa; /* Light background for the page */
+        }
+        
+        .emp-profile {
+            padding: 2rem;
+            margin-top: 3rem;
+            background: #ffffff; /* White background for the profile card */
+            border-radius: 0.5rem;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+        }
+        
+        .profile-img {
+            text-align: center;
+        }
+        
+        .profile-img img {
+            width: 120px; /* Fixed size for profile image */
+            height: 120px; /* Fixed size for profile image */
+            border-radius: 50%; /* Circular profile image */
+            object-fit: cover; /* Cover image properly */
+        }
+        
+        .file {
+            position: relative;
+            overflow: hidden;
+            margin-top: 1.5%;
+            width: 70%;
+            border: none;
+            border-radius: 0.25rem;
+            font-size: 16px;
+            background: #007bff; /* Bootstrap primary color */
+            color: white; /* White text for better contrast */
+        }
+
+        .file input {
+            position: absolute;
+            opacity: 0;
+            right: 0;
+            top: 0;
+        }
+
+        .profile-head h5 {
+            color: #333;
+            margin-top: 10px; /* Added margin for spacing */
+        }
+
+        .profile-head h6 {
+            color: #6c757d; /* Changed color for profession */
+            margin-bottom: 20px; /* Added space below the profession */
+        }
+
+        .profile-edit-btn {
+            border: none;
+            border-radius: 1.5rem;
+            width: 70%;
+            padding: 2%;
+            font-weight: 600;
+            color: white; /* Changed text color to white */
+            background-color: #28a745; /* Changed button color to success green */
+            cursor: pointer;
+            transition: background-color 0.3s; /* Smooth transition for hover effect */
+        }
+
+        .profile-edit-btn:hover {
+            background-color: #218838; /* Darker green on hover */
+        }
+
+        .profile-tab label {
+            font-weight: 600;
+            margin-top: 10px; /* Added margin for spacing */
+        }
+
+        .profile-tab p {
+            font-weight: 600;
+            color: #495057; /* Slightly darker color for better visibility */
+        }
+
+        input {
+            width: 100%; /* Make input fields full-width */
+            padding: 10px; /* Added padding for better touch targets */
+            margin-top: 5px; /* Space above each input field */
+            border: 1px solid #ced4da; /* Border style similar to Bootstrap */
+            border-radius: 0.25rem; /* Consistent border radius */
+        }
+
+        input:focus {
+            border-color: #80bdff; /* Blue border on focus */
+            outline: none; /* Remove default outline */
+        }
+
+        /* Custom styles for the tab content */
+        .profile-tab .tab-content {
+            margin-top: 20px; /* Added space above the tab content */
+        }
+
+        /* Icon styles */
+        .icon-label {
+            display: flex;
+            align-items: center;
+        }
+
+        .icon-label i {
+            margin-right: 5px; /* Space between icon and text */
+            color: #007bff; /* Icon color */
+        }
+    </style>
+</head>
+<body>
+    <div class="container emp-profile">
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="profile-img">
+                        <img src="{% if user.userprofile.photo %}{{ user.userprofile.photo.url }}{% else %}{% static 'default-avatar.png' %}{% endif %}" alt="Profile Picture"/>
+                        <div class="file btn btn-lg btn-primary">
+                            Change Photo
+                            <input type="file" name="file" accept="image/*"/>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="profile-head">
+                        <h5>{{ user.get_full_name }}</h5>
+                        <h6>{{ user.userprofile.profession }}</h6>
+                        <ul class="nav nav-tabs" id="myTab" role="tablist">
+                            <li class="nav-item">
+                                <a class="nav-link active" id="home-tab" data-toggle="tab" href="#home" role="tab" aria-controls="home" aria-selected="true">About</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" id="profile-tab" data-toggle="tab" href="#profile" role="tab" aria-controls="profile" aria-selected="false">Timeline</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <div id="container">
+                        <button type="submit" class="profile-edit-btn" name="btnAddMore">
+                            <a href="{% url 'profile_edit' user.id %}" style="color: white; text-decoration: none;">Edit</a>
+                        </button><br><br>
+                        <button type="button" class="profile-edit-btn" onclick="window.location.href='/index/'">
+                            Back
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mt-4">
+                <div class="col-md-4">
+                    <div class="profile-work">
+                        <!-- Additional links or information can go here -->
+                    </div>
+                </div>
+                <div class="col-md-8">
+                    <div class="tab-content profile-tab" id="myTabContent">
+                        <div class="tab-pane fade show active" id="home" role="tabpanel" aria-labelledby="home-tab">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <label class="icon-label"><i class="fas fa-id-badge"></i>User Id</label>
+                                    <p>{{ user }}</p>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="icon-label"><i class="fas fa-user"></i>Name</label>
+                                    <p>{{ user.first_name }} {{ user.last_name }}</p>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <label class="icon-label"><i class="fas fa-envelope"></i>Email</label>
+                                    <p>{{ user.email }}</p>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="icon-label"><i class="fas fa-piggy-bank"></i>Savings</label>
+                                    <p>{{ user.userprofile.Savings }}</p>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <label class="icon-label"><i class="fas fa-wallet"></i>Income</label>
+                                    <p>{{ user.userprofile.income }}</p>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="icon-label"><i class="fas fa-briefcase"></i>Profession</label>
+                                    <p>{{ user.userprofile.profession }}</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Uncomment to enable the timeline tab -->
+                        <!-- 
+                        <div class="tab-pane fade" id="profile" role="tabpanel" aria-labelledby="profile-tab">
+                            Additional content can go here
+                        </div>
+                        -->
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

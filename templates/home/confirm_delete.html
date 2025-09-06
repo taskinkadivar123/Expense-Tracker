@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confirm Deletion</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet"> <!-- Font Awesome for icons -->
+    <style>
+        /* Basic reset */
+        body {
+            font-family: 'Arial', sans-serif; /* Clean font */
+            margin: 0;
+            padding: 0;
+            background-color: #1e1e1e; /* Dark background */
+            color: #d3d3d3; /* Light text color */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh; /* Full viewport height */
+            flex-direction: column; /* Stack items vertically */
+        }
+
+        h1 {
+            margin-bottom: 20px;
+            color: #66b3ff; /* Light blue color for headings */
+            text-align: center; /* Center text */
+        }
+
+        .button-container {
+            display: flex; /* Use Flexbox for buttons */
+            justify-content: center; /* Center buttons horizontally */
+            gap: 10px; /* Space between buttons */
+        }
+
+        button {
+            background-color: #4caf50; /* Green color */
+            color: white;
+            padding: 10px 20px;
+            font-size: 16px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s; /* Smooth transition */
+        }
+
+        button:hover {
+            background-color: #45a045; /* Darker green on hover */
+        }
+
+        /* Modal styles */
+        .modal {
+            display: none; /* Hidden by default */
+            position: fixed; /* Stay in place */
+            z-index: 1; /* Sit on top */
+            left: 0;
+            top: 0;
+            width: 100%; /* Full width */
+            height: 100%; /* Full height */
+            overflow: auto; /* Enable scroll if needed */
+            background-color: rgba(0, 0, 0, 0.6); /* Dark background with opacity */
+            backdrop-filter: blur(5px); /* Optional blur effect */
+        }
+
+        .modal-content {
+            background-color: #2c2c2c; /* Dark modal background */
+            margin: 10% auto; /* Center the modal */
+            padding: 20px;
+            border-radius: 10px; /* Rounded corners */
+            width: 80%; /* Responsive width */
+            max-width: 500px; /* Maximum width for the modal */
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5); /* Shadow effect */
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .close:hover,
+        .close:focus {
+            color: #66b3ff; /* Highlight close button on hover */
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        /* Confirm button styles */
+        .confirm-button {
+            background-color: #dc3545; /* Bootstrap danger color */
+            color: #fff;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s; /* Smooth transition */
+            margin-top: 10px; /* Space above confirm button */
+        }
+
+        .confirm-button:hover {
+            background-color: #c82333; /* Darker red on hover */
+        }
+
+        /* Cancel button styles */
+        .cancel-button {
+            background-color: #4caf50; /* Green color */
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s; /* Smooth transition */
+            margin-left: 10px; /* Space beside confirm button */
+        }
+
+        .cancel-button:hover {
+            background-color: #45a045; /* Darker green on hover */
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .modal-content {
+                width: 90%; /* Full width on smaller screens */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>User Management</h1>
+    <div class="button-container">
+        <button id="deleteButton"><i class="fas fa-trash-alt"></i> Delete User</button> <!-- Added an icon -->
+        <button onclick="window.location.href='/details/'"><i class="fas fa-arrow-left"></i> Back</button> <!-- Back button -->
+    </div>
+
+    <!-- The Modal -->
+    <div id="myModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Are you sure you want to delete <strong>{{ user.username }}</strong>?</h2>
+            <form id="deleteForm" method="post">
+                {% csrf_token %}
+                <button type="submit" class="confirm-button">Confirm Delete</button> <!-- Added confirm button class -->
+                <button type="button" class="cancel-button" onclick="modal.style.display='none';">Cancel</button> <!-- Cancel button -->
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Get the modal
+        var modal = document.getElementById("myModal");
+
+        // Get the button that opens the modal
+        var btn = document.getElementById("deleteButton");
+
+        // Get the <span> element that closes the modal
+        var span = document.getElementsByClassName("close")[0];
+
+        // When the user clicks the button, open the modal 
+        btn.onclick = function() {
+            modal.style.display = "block";
+        }
+
+        // When the user clicks on <span> (x), close the modal
+        span.onclick = function() {
+            modal.style.display = "none";
+        }
+
+        // When the user clicks anywhere outside of the modal, close it
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                modal.style.display = "none";
+            }
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,99 @@
+/* General Styles */
+body, html {
+    height: 100%;
+    margin: 0;
+    font-family: 'Montserrat', sans-serif;
+    background-color: #f8f9fa;
+}
+
+.main-container {
+    display: flex;
+    align-items: center; /* Center vertically */
+    justify-content: center; /* Center horizontally */
+    height: 100vh; /* Full height of the viewport */
+    padding: 20px; /* Add some padding */
+}
+
+/* Card Styles */
+.card {
+    /* width: 500px; Increased width for the card */
+    border-radius: 8px; /* Rounded corners */
+    overflow: hidden; /* Prevent overflow from content */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2); /* Softer shadow */
+    background-color: white; /* White background for the card */
+}
+
+/* Card Header */
+.card-header {
+    background-color: #007bff; /* Bootstrap primary color */
+    color: white;
+    padding: 15px; /* Add padding */
+    font-size: 1.5rem; /* Larger font size */
+    font-weight: 600; /* Bold header */
+    text-align: center; /* Center text in header */
+}
+
+/* Card Body */
+.card-body {
+    padding: 20px; /* Padding around the card body */
+}
+
+/* Button Styles */
+.btn-primary {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 5px; /* Rounded corners */
+    padding: 10px 20px; /* Padding */
+    cursor: pointer; /* Pointer cursor on hover */
+    transition: background-color 0.3s ease; /* Smooth transition */
+    width: 100%; /* Full width */
+    display: flex; /* Flex display for centering */
+    align-items: center; /* Center icon and text vertically */
+    justify-content: center; /* Center icon and text horizontally */
+    margin-top: 20px; /* Space above the button */
+}
+
+.btn-primary:hover {
+    background-color: #0056b3; /* Darker blue for hover effect */
+}
+
+/* Input Styles */
+.form-control {
+    border: 1px solid #ced4da; /* Light gray border */
+    border-radius: 5px; /* Rounded corners */
+    padding: 10px; /* Padding for inputs */
+    width: 100%; /* Full width */
+    margin-top: 5px; /* Margin for spacing */
+}
+
+/* Label Styles */
+.form-label {
+    font-weight: 600; /* Bold labels */
+    margin-top: 15px; /* Spacing above labels */
+    margin-bottom: 5px; /* Space below labels */
+}
+
+/* Adjust form check styles */
+.form-check {
+    margin-bottom: 20px; /* Add space below radio buttons */
+    display: flex; /* Flex layout for better alignment */
+    align-items: center; /* Center items vertically */
+}
+
+/* Spacing between form groups */
+.form-group {
+    margin-bottom: 20px; /* Spacing between form groups */
+}
+
+/* Icon styling */
+.form-check-label {
+    margin-left: 8px; /* Space between icon and label text */
+}
+
+/* Responsive styling */
+@media (max-width: 768px) {
+    .card {
+        width: 90%; /* Responsive width for mobile devices */
+    }
+}
